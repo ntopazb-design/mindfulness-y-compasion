@@ -223,6 +223,17 @@ h2 .sub{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:8
 .panel::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(243,155,184,.45),transparent);pointer-events:none}
 .refs-t{font-family:Fraunces,Georgia,serif;font-style:italic}
 footer b{font-family:Fraunces,Georgia,serif;font-weight:600}
+
+/* Loto que respira: se abre en 4 s y se cierra en 4 s */
+svg.lotus{overflow:visible}
+.pt{transform-box:view-box;transform-origin:0 0;transform:translate(var(--x),var(--y)) rotate(var(--a))}
+.glow{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:no-preference){
+.pt{animation:breathe 8s ease-in-out infinite}
+.glow{animation:glow 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translate(var(--x),var(--y)) rotate(calc(var(--a)*.32)) scale(.86)}50%{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(1)}}
+@keyframes glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.05)}}
+}
 /* Una sola noche de agua para todo el sitio */
 :root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#163d47;--ink:#eef5f3;--soft:#b8d0ce;--lotus:#f39bb8;--lotusbg:rgba(243,155,184,.13);--leaf:#9fd6bb;--leafbg:rgba(159,214,187,.13);--line:rgba(255,255,255,.14);--card:rgba(10,38,46,.55)}
 body{background:#163d47;position:relative}
@@ -628,12 +639,13 @@ document.getElementById('res').innerHTML=res.map(r=>`<a class="panel" href="${r.
 const cp=document.getElementById('copy');
 cp.addEventListener('click',()=>{navigator.clipboard.writeText('Centro.psynthesis@gmail.com').then(()=>{cp.textContent='¡Copiado!'},()=>{cp.textContent='Centro.psynthesis@gmail.com'})});
 
-const petal=(cx,base,a,len,w,fill,lite)=>`<g transform="translate(${cx} ${base}) rotate(${a})"><path d="M0 0 C${w} ${-len*.35} ${w*.7} ${-len*.8} 0 ${-len} C${-w*.7} ${-len*.8} ${-w} ${-len*.35} 0 0Z" fill="${fill}"/><path d="M0 0 C${w*.3} ${-len*.4} ${w*.2} ${-len*.8} 0 ${-len}" stroke="${lite}" stroke-width="2" fill="none" opacity=".7"/></g>`;
-const flower=(cx,base,L,Wd)=>{let f='';
- [-78,78].forEach(a=>f+=petal(cx,base,a,L*.8,Wd*.9,'#c24470','#f6b9cc'));
- [-54,54].forEach(a=>f+=petal(cx,base,a,L*.95,Wd,'#d6517d','#f9c9d7'));
- [-28,28].forEach(a=>f+=petal(cx,base,a,L*1.02,Wd*1.02,'#e86a92','#fde0e8'));
- f+=petal(cx,base,0,L*1.08,Wd*1.05,'#f28fae','#fff');
+const petal=(cx,base,a,len,w,fill,lite,anim)=>{const shape=`<path d="M0 0 C${w} ${-len*.35} ${w*.7} ${-len*.8} 0 ${-len} C${-w*.7} ${-len*.8} ${-w} ${-len*.35} 0 0Z" fill="${fill}"/><path d="M0 0 C${w*.3} ${-len*.4} ${w*.2} ${-len*.8} 0 ${-len}" stroke="${lite}" stroke-width="2" fill="none" opacity=".7"/>`;
+ return anim?`<g class="pt" style="--x:${cx}px;--y:${base}px;--a:${a}deg">${shape}</g>`:`<g transform="translate(${cx} ${base}) rotate(${a})">${shape}</g>`};
+const flower=(cx,base,L,Wd,anim)=>{let f='';
+ [-78,78].forEach(a=>f+=petal(cx,base,a,L*.8,Wd*.9,'#c24470','#f6b9cc',anim));
+ [-54,54].forEach(a=>f+=petal(cx,base,a,L*.95,Wd,'#d6517d','#f9c9d7',anim));
+ [-28,28].forEach(a=>f+=petal(cx,base,a,L*1.02,Wd*1.02,'#e86a92','#fde0e8',anim));
+ f+=petal(cx,base,0,L*1.08,Wd*1.05,'#f28fae','#fff',anim);
  return f+`<ellipse cx="${cx}" cy="${base-Wd*.16}" rx="${Wd*.46}" ry="${Wd*.19}" fill="#f6c36b"/>`};
 const lotusScene=(W,H,seed)=>{
  const cx=W/2,base=H*.64,k=Math.min(W/600,H/440);
@@ -642,7 +654,7 @@ const lotusScene=(W,H,seed)=>{
  let pads='';[[-.36,.14,95],[.38,.2,80],[-.08,.3,60],[.2,-.02,46]].forEach(p=>{const x=cx+p[0]*W,y=base+p[1]*H*.5+30*k,r=p[2]*k;pads+=`<g transform="translate(${x} ${y})"><ellipse rx="${r}" ry="${r*.34}" fill="#2f7a63"/><ellipse rx="${r*.92}" ry="${r*.28}" cy="-3" fill="#4f9a7c"/><path d="M0 0 L${r*.9} ${-r*.12}" stroke="#2f7a63" stroke-width="3"/></g>`});
  let st='';for(let i=0;i<22;i++)st+=`<circle cx="${rnd()*W}" cy="${rnd()*H*.42}" r="${1+rnd()*1.6}" fill="#fff" opacity="${.25+rnd()*.45}"/>`;
  const L=150*k;
- return `<defs><radialGradient id="g${seed}"><stop offset="0" stop-color="#f6b9cc" stop-opacity=".42"/><stop offset="1" stop-color="#f6b9cc" stop-opacity="0"/></radialGradient></defs>${st}<circle cx="${cx}" cy="${base-L*.6}" r="${L*1.6}" fill="url(#g${seed})"/>${rip}${pads}<ellipse cx="${cx}" cy="${base+10*k}" rx="${L*.9}" ry="${16*k}" fill="#0b2a31" opacity=".5"/><g class="bloom" style="transform-origin:${cx}px ${base}px">${flower(cx,base,L,48*k)}</g>`};
+ return `<defs><radialGradient id="g${seed}"><stop offset="0" stop-color="#f6b9cc" stop-opacity=".42"/><stop offset="1" stop-color="#f6b9cc" stop-opacity="0"/></radialGradient></defs>${st}<circle class="glow" cx="${cx}" cy="${base-L*.6}" r="${L*1.6}" fill="url(#g${seed})"/>${rip}${pads}<ellipse cx="${cx}" cy="${base+10*k}" rx="${L*.9}" ry="${16*k}" fill="#0b2a31" opacity=".5"/><g class="bloom" style="transform-origin:${cx}px ${base}px">${flower(cx,base,L,48*k,true)}</g>`};
 const lotusEls=[...document.querySelectorAll('svg.lotus')];
 const drawLotus=()=>lotusEls.forEach((el,i)=>{const W=el.clientWidth,H=el.clientHeight;if(!W||!H)return;el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=lotusScene(W,H,7+i*13)});
 const roL=new ResizeObserver(drawLotus);lotusEls.forEach(e=>roL.observe(e));
