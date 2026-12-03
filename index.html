@@ -224,13 +224,13 @@ h2 .sub{display:block;font-family:Nunito,sans-serif;font-size:15px;font-weight:8
 .refs-t{font-family:Fraunces,Georgia,serif;font-style:italic}
 footer b{font-family:Fraunces,Georgia,serif;font-weight:600}
 
-/* Loto que respira: se abre en 4 s y se cierra en 4 s */
+/* Loto que respira: se abre en 5 s y se cierra en 5 s */
 svg.lotus{overflow:visible}
 .pt{transform-box:view-box;transform-origin:0 0;transform:translate(var(--x),var(--y)) rotate(var(--a))}
 .glow{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
-.pt{animation:breathe 8s ease-in-out infinite}
-.glow{animation:glow 8s ease-in-out infinite}
+.pt{animation:breathe 10s ease-in-out infinite}
+.glow{animation:glow 10s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:translate(var(--x),var(--y)) rotate(calc(var(--a)*.32)) scale(.86)}50%{transform:translate(var(--x),var(--y)) rotate(var(--a)) scale(1)}}
 @keyframes glow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.05)}}
 }
