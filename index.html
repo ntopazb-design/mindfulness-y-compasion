@@ -505,12 +505,83 @@ a{color:var(--lotus)}
           </div>
         </div>
 
-        <div class="panel build">
-          <span class="tag soon">En construcción</span>
-          <h2>Retiro de Mindfulness <em class="ac">y</em> Compasión <span class="sub">Enero 2027</span></h2>
-          <p>Estamos preparando un retiro para detenernos, practicar en calma y cultivar la amabilidad con nosotros/as mismos/as durante el verano. Muy pronto compartiremos aquí las fechas, el lugar, el valor y la forma de inscribirse.</p>
-          <div class="btns">
-            <a class="btn line" href="#contacto">Quiero recibir información</a>
+        <div class="panel" id="retiro">
+          <span class="tag">Inscripciones abiertas · Cupos limitados</span>
+          <h2>Un día para detenerte <em class="ac">y</em> volver a ti <span class="sub">Retiro de Mindfulness y Compasión · Enero 2027</span></h2>
+          <p>¿Hace cuánto no te regalas un día entero, sin pendientes ni pantallas? Vivimos en automático, respondiendo a mil exigencias, y casi siempre quedamos al final de la lista. Este retiro es una pausa para bajar el ritmo, descansar en el silencio y aprender a tratarte con más amabilidad.</p>
+          <p>Te acompañaremos con meditaciones guiadas, movimientos conscientes y momentos de encuentro. <b>No necesitas experiencia previa en meditación</b>, solo las ganas de regalarte este día. El almuerzo y los coffee breaks están incluidos.</p>
+          <p class="when">Sábado 16 de enero de 2027 · 9:00 a 17:30 h · Presencial en Casa Los Romeros, Concón</p>
+          <div class="btns tabs" role="tablist" aria-label="Retiro de enero">
+            <button class="btn line" type="button" role="tab" aria-selected="false" aria-controls="p-rdia" id="t-rdia">¿Cómo será el día?</button>
+            <button class="btn line" type="button" role="tab" aria-selected="false" aria-controls="p-rdet" id="t-rdet">Ver detalles y valores</button>
+            <button class="btn line cta" type="button" role="tab" aria-selected="false" aria-controls="p-rins" id="t-rins">Reservar mi cupo</button>
+          </div>
+
+          <div class="pane" id="p-rins" role="tabpanel" aria-labelledby="t-rins" hidden>
+            <h3>Reserva tu cupo en dos pasos</h3>
+            <ol class="steps">
+              <li><span>1</span><div><b>Completa el formulario de inscripción.</b><p>Así podemos conocerte y confirmar tu interés.</p><a class="btn line sm" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=TP54dIpYkkiouCoCFcelB0YYLMl0mMdBk1h4JTrLpGJUMENSVVIzTVNWVDRORzZDRlRPVDA3UFlCOS4u&amp;route=shorturl" target="_blank" rel="noopener">Ir al formulario</a></div></li>
+              <li><span>2</span><div><b>Reserva y paga tu cupo.</b><p>Hasta el 31 de diciembre pagas $60.000 con el código ANTICIPADO. Después, el valor es de $70.000.</p><a class="btn main sm" href="https://encuadrado.com/s/carlos-varas-alfaro/retiro-mindfulness-y-compasion-msc-marzo-2027" target="_blank" rel="noopener">Reservar y pagar</a></div></li>
+            </ol>
+            <p class="note" style="margin-top:16px">¿Tienes dudas antes de inscribirte? <a href="#contacto">Escríbenos</a> y te respondemos con gusto.</p>
+          </div>
+
+          <div class="pane" id="p-rdia" role="tabpanel" aria-labelledby="t-rdia" hidden>
+            <div class="two">
+              <div>
+                <h3>El recorrido del día</h3>
+                <dl class="facts">
+                  <dt>09:00</dt><dd>Llegada, bienvenida e inicio del Noble Silencio</dd>
+                  <dt>09:30</dt><dd>Prácticas de mindfulness y compasión</dd>
+                  <dt>13:15</dt><dd>Almuerzo compasivo</dd>
+                  <dt>14:30</dt><dd>Prácticas de mindfulness y compasión</dd>
+                  <dt>16:00</dt><dd>Mindfulness interpersonal: estar presentes junto a otras personas</dd>
+                  <dt>16:30</dt><dd>Diálogo grupal</dd>
+                  <dt>16:50</dt><dd>Cierre del retiro</dd>
+                </dl>
+              </div>
+              <div>
+                <h3>Un espacio para</h3>
+                <ul class="soft">
+                  <li>Salir del piloto automático y habitar el presente</li>
+                  <li>Relacionarte con más amabilidad con lo que sientes</li>
+                  <li>Cultivar la calma y el equilibrio ante lo que sucede</li>
+                  <li>Fortalecer el cuidado hacia ti y hacia los/as demás</li>
+                </ul>
+                <p class="note" style="margin-top:12px"><b>¿Qué es el almuerzo compasivo?</b> Es un almuerzo en que el propio acto de comer será una oportunidad para practicar el mindfulness y la compasión.</p>
+                <p class="note"><b>¿Qué es el Noble Silencio?</b> No es una exigencia. Es una invitación a dejar por un rato las conversaciones y distracciones de siempre, para escucharte mejor.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pane" id="p-rdet" role="tabpanel" aria-labelledby="t-rdet" hidden>
+            <div class="two">
+              <div>
+                <h3>Valores</h3>
+                <div class="scroll"><table class="price">
+                  <tr><td>Inscripción anticipada, hasta el 31 de diciembre, con el código ANTICIPADO</td><td>$60.000</td></tr>
+                  <tr><td>Valor general, del 1 al 15 de enero</td><td>$70.000</td></tr>
+                </table></div>
+                <h3 style="margin-top:26px">Tu inscripción incluye</h3>
+                <ul class="soft">
+                  <li>Todas las actividades y prácticas del retiro</li>
+                  <li>Almuerzo compasivo, una oportunidad para practicar mientras comemos</li>
+                  <li>Coffee breaks durante la jornada</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Qué traer</h3>
+                <ul class="soft">
+                  <li>Ropa cómoda para moverte y meditar</li>
+                  <li>Una botella de agua</li>
+                  <li>Una manta para abrigarte</li>
+                  <li>Tu mat de yoga o cojín de meditación, si tienes y prefieres usarlo</li>
+                </ul>
+                <h3 style="margin-top:26px">Dónde y con quién</h3>
+                <p>Casa Los Romeros, Los Alerces 729, sector Los Romeros, Concón.</p>
+                <p>Guía el retiro el Ps. Carlos Varas Alfaro, Trained Teacher MSC, con el apoyo docente de la Ps. Natalia Topaz Biggs. <a href="#quienes-somos">Conócenos</a></p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
