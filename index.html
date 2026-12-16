@@ -144,7 +144,8 @@ footer b{color:#fff;font-size:17px}
 .steps p{margin:4px 0 12px;color:var(--soft);font-size:15.5px}
 .btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
 .tabs .btn.cta{background:#e86a92;border-color:#e86a92;color:#fff}
-.tabs .btn.cta:hover,.tabs .btn.cta[aria-selected=true]{background:#d6517d;border-color:#f6b9cc;color:#fff}
+.tabs .btn.cta:hover{background:#d6517d;border-color:#d6517d;color:#fff}
+.tabs .btn[aria-selected=true]:not(.cta){background:var(--lotusbg)}
 
 .hero .wrap.center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
 .hero .wrap.center .btns{justify-content:center}
@@ -507,7 +508,7 @@ a{color:var(--lotus)}
 
         <div class="panel" id="retiro">
           <span class="tag">Inscripciones abiertas · Cupos limitados</span>
-          <h2>Un día para detenerte <em class="ac">y</em> volver a ti <span class="sub">Retiro de Mindfulness y Compasión · Enero 2027</span></h2>
+          <h2>Retiro de Mindfulness <em class="ac">y</em> Compasión <span class="sub">Un día para detenerte y volver a ti</span></h2>
           <p>¿Hace cuánto no te regalas un día entero, sin pendientes ni pantallas? Vivimos en automático, respondiendo a mil exigencias, y casi siempre quedamos al final de la lista. Este retiro es una pausa para bajar el ritmo, descansar en el silencio y aprender a tratarte con más amabilidad.</p>
           <p>Te acompañaremos con meditaciones guiadas, movimientos conscientes y momentos de encuentro. <b>No necesitas experiencia previa en meditación</b>, solo las ganas de regalarte este día. El almuerzo y los coffee breaks están incluidos.</p>
           <p class="when">Sábado 16 de enero de 2027 · 9:30 a 17:30 h (te pedimos llegar a las 9:00) · Presencial en Casa Los Romeros, Concón</p>
@@ -709,8 +710,8 @@ a{color:var(--lotus)}
 {
 const tabs=[...document.querySelectorAll('.tabs [role=tab]')];
 tabs.forEach(t=>t.addEventListener('click',()=>{const open=t.getAttribute('aria-selected')==='true';
- tabs.forEach(x=>{x.setAttribute('aria-selected','false');x.classList.replace('main','line');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
- if(!open){t.setAttribute('aria-selected','true');t.classList.replace('line','main');const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=false;p.scrollIntoView({block:'nearest',behavior:'smooth'})}}));
+ tabs.forEach(x=>{x.setAttribute('aria-selected','false');document.getElementById(x.getAttribute('aria-controls')).hidden=true});
+ if(!open){t.setAttribute('aria-selected','true');const p=document.getElementById(t.getAttribute('aria-controls'));p.hidden=false;p.scrollIntoView({block:'nearest',behavior:'smooth'})}}));
 
 const arts=[
  {t:"La autocompasión: teoría, método, investigación e intervención",o:"Self-Compassion: Theory, Method, Research, and Intervention",r:"Kristin D. Neff · Annual Review of Psychology, 74, 193–218 · 2023",u:"https://doi.org/10.1146/annurev-psych-032420-031047",
