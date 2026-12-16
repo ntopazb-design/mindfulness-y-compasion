@@ -391,7 +391,7 @@ a{color:var(--lotus)}
   <div class="band">
     <div class="wrap two">
       <div>
-        <h2>¿Qué <em class="ac">beneficios</em> tiene?</h2>
+        <h2 id="beneficios">¿Qué <em class="ac">beneficios</em> tiene?</h2>
         <p class="lead">La práctica de mindfulness y compasión ha sido estudiada por miles de investigaciones en todo el mundo. Entre sus beneficios:</p>
         <ul class="soft">
           <li>Menos estrés, ansiedad y síntomas depresivos</li>
@@ -511,6 +511,7 @@ a{color:var(--lotus)}
           <h2>Retiro de Mindfulness <em class="ac">y</em> Compasión <span class="sub">Un día para detenerte y volver a ti</span></h2>
           <p>¿Hace cuánto no te regalas un día entero, sin pendientes ni pantallas? Vivimos en automático, respondiendo a mil exigencias, y casi siempre quedamos al final de la lista. Este retiro es una pausa para bajar el ritmo, descansar en el silencio y aprender a tratarte con más amabilidad.</p>
           <p>Te acompañaremos con meditaciones guiadas, movimientos conscientes y momentos de encuentro. <b>No necesitas experiencia previa en meditación</b>, solo las ganas de regalarte este día. El almuerzo y los coffee breaks están incluidos.</p>
+          <p><a href="#beneficios">¿Quieres saber más sobre los beneficios de practicar mindfulness y compasión? →</a></p>
           <p class="when">Sábado 16 de enero de 2027 · 9:30 a 17:30 h (te pedimos llegar a las 9:00) · Presencial en Casa Los Romeros, Concón</p>
           <div class="btns tabs" role="tablist" aria-label="Retiro de enero">
             <button class="btn line" type="button" role="tab" aria-selected="false" aria-controls="p-rdia" id="t-rdia">¿Cómo será el día?</button>
@@ -786,7 +787,7 @@ const drawVenn=()=>{
 const roV=new ResizeObserver(drawVenn);roV.observe(venn);
 
 const views=['inicio','programas','investigacion','recursos','quienes-somos','intranet','contacto'];
-const anchors={'que-es':'inicio','msc':'programas'};
+const anchors={'que-es':'inicio','beneficios':'inicio','msc':'programas'};
 const show=()=>{
  const h=location.hash.slice(1);const v=views.includes(h)?h:(anchors[h]||'inicio');
  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
