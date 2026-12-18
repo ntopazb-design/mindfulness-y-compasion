@@ -309,6 +309,7 @@ a{color:var(--lotus)}
 .reloj .hoy{width:auto;height:auto;padding:10px 24px;border-radius:999px;font-family:Fraunces,Georgia,serif;font-size:22px}
 .con-aviso .strip{display:flex}
 .con-aviso .hero{padding-top:148px}
+.con-aviso #v-intranet .band{padding-top:172px}
 html:has(.con-aviso){scroll-padding-top:235px}
 .sin-retiro .strip{display:none!important}
 .strip>span:not(.luces){position:relative}
@@ -339,8 +340,21 @@ html:has(.con-aviso){scroll-padding-top:235px}
 .reloj .hoy{padding:8px 18px}
 .strip u{align-self:center;padding:9px 10px;font-size:15px;line-height:1.2;text-align:center;white-space:normal;text-wrap:balance}
 .con-aviso .hero{padding-top:186px}
+.con-aviso #v-intranet .band{padding-top:176px}
 }
 @media(max-width:374px){.strip{padding:12px 11px;column-gap:8px}.strip .que i{font-size:17.5px}.reloj{gap:4px}.reloj span{width:42px}.strip u{font-size:14px;padding:9px 6px}}
+/* Retiro: borde de neón rosado y "Pronto" con destellos */
+.panel.neon{border:1.5px solid #ff9dc0;box-shadow:0 0 6px rgba(255,130,175,.7),0 0 26px rgba(255,110,165,.38),inset 0 0 22px rgba(255,120,170,.14)}
+.pronto{position:relative;display:inline-block;justify-self:start;margin:2px 6px 2px 4px;padding:5px 20px 6px;border-radius:999px;border:1.5px solid #ffb3cd;font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;font-size:20px;line-height:1.3;color:#fff1f6;background:rgba(255,110,165,.16);text-shadow:0 0 6px #ff8fb8,0 0 16px #ff5f9c;box-shadow:0 0 8px rgba(255,130,175,.75),inset 0 0 10px rgba(255,120,170,.4)}
+.tags{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-bottom:4px}
+@media (prefers-reduced-motion:no-preference){
+.panel.neon{animation:neon 4.5s ease-in-out infinite}
+@keyframes neon{50%{box-shadow:0 0 12px rgba(255,140,182,.95),0 0 46px rgba(255,110,165,.6),inset 0 0 30px rgba(255,120,170,.22)}}
+.pronto{animation:pronto 3s ease-in-out infinite}
+@keyframes pronto{50%{box-shadow:0 0 16px rgba(255,140,182,1),inset 0 0 14px rgba(255,120,170,.6);text-shadow:0 0 10px #ffa6c6,0 0 24px #ff5f9c}}
+}
+.sin-retiro .pronto{display:none}
+.sin-retiro .panel.neon{animation:none;box-shadow:none;border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -490,8 +504,8 @@ html:has(.con-aviso){scroll-padding-top:235px}
       <p class="lead">Espacios para practicar mindfulness y compasión en grupo, guiados por docentes formados. No se necesita experiencia previa.</p></div>
       <div class="fig mini" aria-hidden="true"><svg class="lotus"></svg></div></div>
       <div class="prog" style="margin-top:24px">
-        <div class="panel" id="retiro">
-          <span class="tag">Inscripciones abiertas · Cupos limitados</span>
+        <div class="panel neon" id="retiro">
+          <div class="tags"><span class="pronto"><span class="luces" aria-hidden="true"><s class="n" style="left:4%;top:6%;--t:10px;--d:2.8s;--r:-0s"></s><s class="n" style="left:97%;top:12%;--t:12px;--d:3.4s;--r:-1.3s"></s><s class="n" style="left:80%;top:102%;--t:8px;--d:2.5s;--r:-.7s"></s><s class="n" style="left:18%;top:98%;--t:9px;--d:3.7s;--r:-2.2s"></s><s class="n" style="left:54%;top:-8%;--t:7px;--d:3.1s;--r:-1.8s"></s></span>Pronto</span><span class="tag">Inscripciones abiertas · Cupos limitados</span></div>
           <h2>Retiro de Mindfulness <em class="ac">y</em> Compasión <span class="sub">Un día para detenerte y volver a ti</span></h2>
           <p class="ask">¿Hace cuánto no te regalas <em>un día entero</em>, sin pendientes ni pantallas?</p>
           <p>Vivimos en automático, respondiendo a mil exigencias, y casi siempre quedamos al final de la lista. Este retiro es una pausa para bajar el ritmo, descansar en el silencio y aprender a tratarte con más amabilidad.</p>
@@ -867,7 +881,7 @@ contar();setInterval(contar,1000);
 const show=()=>{
  const h=location.hash.slice(1);const v=views.includes(h)?h:(anchors[h]||'inicio');
  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
- document.body.classList.toggle('con-aviso',v==='inicio'&&!retiroPasado);
+ document.body.classList.toggle('con-aviso',(v==='inicio'||v==='intranet')&&!retiroPasado);
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(anchors[h])requestAnimationFrame(()=>document.getElementById(h).scrollIntoView());else window.scrollTo(0,0);
  requestAnimationFrame(()=>{drawLotus();drawVenn()});
