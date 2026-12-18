@@ -353,6 +353,36 @@ html:has(.con-aviso){scroll-padding-top:235px}
 .pronto{animation:pronto 3s ease-in-out infinite}
 @keyframes pronto{50%{box-shadow:0 0 16px rgba(255,140,182,1),inset 0 0 14px rgba(255,120,170,.6);text-shadow:0 0 10px #ffa6c6,0 0 24px #ff5f9c}}
 }
+/* Investigación: cinco círculos como gotas sobre el agua; al tocar uno se abre su historia */
+.gotas{display:flex;justify-content:center;gap:clamp(10px,1.8vw,24px);margin:44px 0 60px}
+.gota{--c:243,155,184;position:relative;flex:0 1 190px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px;border-radius:50%;border:1.5px solid rgba(var(--c),.5);background:radial-gradient(circle at 35% 25%,rgba(var(--c),.3),rgba(var(--c),.07) 70%);color:#fff;font:500 italic clamp(15px,1.55vw,18.5px)/1.22 Fraunces,Georgia,serif;text-align:center;text-wrap:balance;cursor:pointer;transition:background .4s,box-shadow .4s,border-color .4s,translate .4s}
+.gota:nth-child(even){--c:159,214,187;translate:0 30px}
+.gota svg{width:clamp(32px,3.6vw,44px);height:clamp(32px,3.6vw,44px);flex:none;color:rgb(var(--c))}
+.gota::before,.gota::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid rgba(var(--c),.55);opacity:0;pointer-events:none}
+.gota:hover{border-color:rgb(var(--c))}
+.gota:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.gota[aria-expanded=true]{border-color:rgb(var(--c));background:radial-gradient(circle at 35% 25%,rgba(var(--c),.52),rgba(var(--c),.17) 75%);box-shadow:0 0 34px rgba(var(--c),.35)}
+@media (prefers-reduced-motion:no-preference){
+.gota[aria-expanded=true]::before,.gota[aria-expanded=true]::after{animation:onda 4.5s ease-out infinite}
+.gota[aria-expanded=true]::after{animation-delay:2.25s}
+@keyframes onda{0%{opacity:.8;transform:none}100%{opacity:0;transform:scale(1.28)}}
+.historia>*{animation:aparece .6s ease-out both}
+@keyframes aparece{from{opacity:0;transform:translateY(10px)}}
+}
+.historia{max-width:780px;margin:0 auto;padding:34px clamp(22px,4vw,48px);border-radius:36px;background:var(--card);border:1px solid var(--line);text-align:center;scroll-margin-top:110px}
+.historia .idea{margin:0 0 14px;font:500 italic clamp(23px,2.6vw,30px)/1.25 Fraunces,Georgia,serif;color:var(--lotus);text-wrap:balance}
+.historia p{text-align:center}
+.historia .btn{margin:8px 0 22px}
+.historia .ref{padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--soft)}
+.historia .ref b{color:var(--ink)}
+#v-investigacion .note{text-align:center}
+@media(max-width:760px){
+.gotas{flex-wrap:wrap;gap:12px;margin:28px 0 30px}
+.gota{flex:0 0 calc(50% - 8px);max-width:168px;font-size:15.5px;padding:12px}
+.gota:nth-child(even){translate:none}
+.gota svg{width:34px;height:34px}
+.historia{border-radius:28px;padding:28px 20px}
+}
 .sin-retiro .pronto{display:none}
 .sin-retiro .panel.neon{animation:none;box-shadow:none;border-color:var(--line)}
 </style>
@@ -367,9 +397,9 @@ html:has(.con-aviso){scroll-padding-top:235px}
       <a href="#inicio">Inicio</a>
       <a href="#programas">Programas</a>
       <a href="#recursos">Recursos</a>
-      <a href="#investigacion">Investigación</a>
       <a href="#quienes-somos">Quiénes somos</a>
       <a href="#intranet">Comunidad</a>
+      <a href="#investigacion">Investigación</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -666,9 +696,10 @@ html:has(.con-aviso){scroll-padding-top:235px}
   <div class="band">
     <div class="wrap">
       <div class="head"><div><h1>Lo que dice la <em class="ac">investigación</em></h1><div class="orn" aria-hidden="true"></div>
-      <p class="lead">Cinco estudios recientes, publicados en revistas científicas entre 2022 y 2025, que muestran lo que sabemos hoy sobre los beneficios del mindfulness y la compasión.</p></div>
+      <p class="lead">La ciencia también tiene palabras de aliento. Toca cada círculo y descubre, en simple, lo que han encontrado cinco estudios recientes sobre el mindfulness y la compasión.</p></div>
       <div class="fig mini" aria-hidden="true"><svg class="lotus"></svg></div></div>
-      <div class="art" id="arts" style="margin-top:24px"></div>
+      <div class="gotas" id="gotas"></div>
+      <div class="historia" id="historia" aria-live="polite"></div>
       <p class="note" style="margin-top:20px">Resúmenes escritos en lenguaje sencillo. Para conocer los detalles, cada estudio tiene un enlace a su publicación original (en inglés).</p>
     </div>
   </div>
@@ -801,7 +832,25 @@ const arts=[
   p:"Analizó 56 ensayos controlados aleatorizados. Los programas centrados en la autocompasión redujeron los síntomas depresivos, la ansiedad y el estrés al terminar, y parte de esos efectos se mantuvo en el seguimiento. Los autores señalan que se necesitan más estudios de alta calidad para seguir confirmando estos efectos."},
  {t:"El programa MSC: beneficios que se mantienen durante un año",o:"Long-term effectiveness of the Mindful Self-Compassion programme compared to a Mindfulness-Based Stress Reduction intervention",r:"Crego, Yela, Gómez-Martínez y cols. · Frontiers in Psychology, 16, 1597264 · 2025",u:"https://doi.org/10.3389/fpsyg.2025.1597264",
   p:"Estudio español, de diseño cuasi-experimental, que comparó el MSC con el MBSR y con un grupo en espera, en 170 adultos. Ambos programas mejoraron la ansiedad, la depresión, el estrés y el estado de ánimo, y esas mejoras se sostuvieron durante un año de práctica. La autocompasión creció más en quienes hicieron el MSC."}];
-document.getElementById('arts').innerHTML=arts.map((a,i)=>`<article><div class="n">${i+1}</div><div><h3>${a.t}</h3><div class="ref"><i>${a.o}</i><br>${a.r}</div><p>${a.p}</p><a href="${a.u}" target="_blank" rel="noopener">Ver el artículo →</a></div></article>`).join('');
+const gotas=[
+ ["Ser amable no es ser débil", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24 38S9 29.5 9 19.5A7.5 7.5 0 0 1 24 15a7.5 7.5 0 0 1 15 4.5C39 29.5 24 38 24 38z\"/><path d=\"M6 33c4 1 8 4 10 7M42 33c-4 1-8 4-10 7\"/></svg>"],
+ ["Practicar en grupo alivia", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"24\" cy=\"15\" r=\"5\"/><circle cx=\"11\" cy=\"20\" r=\"4\"/><circle cx=\"37\" cy=\"20\" r=\"4\"/><path d=\"M14 38c0-7 4-12 10-12s10 5 10 12M4 36c0-5 3-9 7-9 1.5 0 2.8.5 4 1.3M44 36c0-5-3-9-7-9-1.5 0-2.8.5-4 1.3\"/></svg>"],
+ ["Miles de personas, una buena señal", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24 7l3.5 11.5L39 22l-11.5 3.5L24 37l-3.5-11.5L9 22l11.5-3.5z\"/><path d=\"M39 33v8M35 37h8M9 7v6M6 10h6\"/></svg>"],
+ ["Menos ansiedad, menos estrés", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 17c5-5 9-5 14 0s9 5 14 0 7-4 10-2M5 27c5-5 9-5 14 0s9 5 14 0 7-4 10-2M5 37c5-5 9-5 14 0s9 5 14 0 7-4 10-2\"/></svg>"],
+ ["Lo que cultivas puede durar", "<svg viewBox=\"0 0 48 48\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M24 41V22\"/><path d=\"M24 26c0-7-5-11-13-11 0 7 5 11 13 11z\"/><path d=\"M24 22c0-6 4-10 12-10 0 6-4 10-12 10z\"/><path d=\"M14 41h20\"/></svg>"]];
+const gs=document.getElementById('gotas'),his=document.getElementById('historia');
+gs.innerHTML=gotas.map(g=>`<button class="gota" type="button" aria-expanded="false" aria-controls="historia">${g[1]}<span>${g[0]}</span></button>`).join('');
+const contarHistoria=i=>{
+ const a=arts[i];
+ [...gs.children].forEach((b,j)=>b.setAttribute('aria-expanded',i===j));
+ his.innerHTML=`<h2 class="idea">${gotas[i][0]}</h2><p>${a.p}</p><a class="btn line" href="${a.u}" target="_blank" rel="noopener">Leer el estudio →</a><div class="ref"><b>${a.t}</b><br><i lang="en">${a.o}</i><br>${a.r}</div>`;
+};
+contarHistoria(0);
+gs.addEventListener('click',e=>{
+ const b=e.target.closest('.gota');if(!b)return;
+ contarHistoria([...gs.children].indexOf(b));
+ if(his.getBoundingClientRect().top>innerHeight*.6)his.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+});
 
 const res=[
  {k:"Video · Emociones",t:"Las emociones: una pequeña historia (Alfred y la sombra)",p:"Un cortometraje animado, en español, que muestra con mucha ternura por qué no necesitamos huir de lo que sentimos y cómo aprender a acompañar nuestras emociones.",u:"https://www.youtube.com/watch?v=xRB1jHY-680",c:"#2f7f86"},
