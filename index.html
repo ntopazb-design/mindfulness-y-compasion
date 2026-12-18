@@ -292,6 +292,31 @@ a{color:var(--lotus)}
 .cols4 .panel .tag{grid-column:2;grid-row:1;align-self:center;justify-self:start;font-size:16px;padding:6px 14px}
 .cols4 .panel h3{grid-column:1/-1;grid-row:2;align-self:start;margin:18px 0 0!important;font-size:26px}
 .cols4 .panel p{grid-column:1/-1;margin-top:12px!important}
+/* Aviso del próximo retiro en Inicio: píldora flotante, crema como el centro del loto */
+.bar{position:relative;z-index:2}
+.strip{display:none;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);align-items:center;gap:12px;padding:6px 7px 6px 16px;min-height:48px;border-radius:999px;background:#fbf0d9;color:#17414b;text-decoration:none;font-size:15.5px;line-height:1.3;box-shadow:0 10px 30px -8px rgba(5,22,28,.65)}
+.strip svg{flex:none;width:26px;height:26px}
+.strip i{font-family:Fraunces,Georgia,serif;font-weight:600}
+.strip u{text-decoration:none;font-weight:800;white-space:nowrap;padding:8px 16px;border-radius:999px;background:#17414b;color:#fbf0d9}
+.strip:hover{background:#fff8e8}
+.strip:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.con-aviso .strip{display:flex}
+.con-aviso .hero{padding-top:84px}
+html:has(.con-aviso){scroll-padding-top:140px}
+.sin-retiro .strip,.sin-retiro .soonband{display:none!important}
+.soonband{padding-block:0 clamp(16px,3vw,36px)}
+.soon-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:18px 44px 18px 18px;border-radius:999px;background:rgba(10,38,46,.6);border:1.5px solid rgba(251,240,217,.45)}
+.soon-date{display:grid;justify-items:center;align-content:center;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fffaf0,#fbf0d9 45%,#f3dcae);color:#17414b;font-family:Fraunces,Georgia,serif;line-height:1}
+.soon-date b{font-size:60px;font-weight:600}
+.soon-date span{font-size:20px;font-style:italic;margin-top:4px}
+.soon-card .tag{background:rgba(251,240,217,.14);color:#fbe6b8}
+.soon-card em.ac{color:#fbe6b8}
+.soon-card h2{margin:8px 0 6px;font-size:clamp(26px,2.8vw,36px)}
+.soon-card p{margin:0}
+.soon-card .btn{background:#fbf0d9;color:#17414b}
+.soon-card .btn:hover{background:#fff8e8}
+@media(max-width:960px){.soon-card{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:16px;padding:28px 24px 32px;border-radius:48px}.soon-date{width:120px;height:120px}.soon-date b{font-size:48px}.soon-card p{text-align:center}}
+@media(max-width:600px){.strip{font-size:14.5px;gap:9px;padding-left:12px}.strip u{padding:8px 13px}.strip .largo{display:none}}
 </style>
 </head>
 <body>
@@ -310,6 +335,7 @@ a{color:var(--lotus)}
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
+  <a class="strip" href="#retiro"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c5 6 6 13 0 22-6-9-5-16 0-22z" fill="#f0a0ba"/><path d="M6 16c8 0 13 5 14 12-8 0-13-4-14-12zM34 16c-8 0-13 5-14 12 8 0 13-4 14-12z" fill="#e86a92"/><path d="M5 31c9 4 21 4 30 0" stroke="#3f7d62" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg><span><b>Próximamente:</b> <i>Retiro<span class="largo"> de Mindfulness y Compasión</span></i> · 16 de enero<span class="largo">, Concón</span></span> <u>Ver<span class="largo"> el retiro</span></u></a>
 </header>
 
 <main>
@@ -326,6 +352,18 @@ a{color:var(--lotus)}
           <a class="btn ghost" href="#que-es">Seguir leyendo</a>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="band soonband">
+    <div class="wrap soon-card">
+      <div class="soon-date" aria-hidden="true"><b>16</b><span>enero</span></div>
+      <div class="soon-txt">
+        <span class="tag soon">Próximamente</span>
+        <h2>Retiro de Mindfulness <em class="ac">y</em> Compasión</h2>
+        <p>Un día para detenerte y volver a ti. Sábado 16 de enero de 2027, de 9:00 a 17:30 h, en Casa Los Romeros, Concón.</p>
+      </div>
+      <a class="btn main" href="#retiro">Conocer el retiro</a>
     </div>
   </div>
 
@@ -447,6 +485,7 @@ a{color:var(--lotus)}
           <p>Vivimos en automático, respondiendo a mil exigencias, y casi siempre quedamos al final de la lista. Este retiro es una pausa para bajar el ritmo, descansar en el silencio y aprender a tratarte con más amabilidad.</p>
           <p class="more"><a href="#beneficios">¿Quieres saber más sobre los beneficios de practicar mindfulness y compasión? →</a></p>
           <p class="when">Sábado 16 de enero de 2027 · 9:00 a 17:30 h · Presencial en Casa Los Romeros, Concón</p>
+          <p class="tag soon">Entregamos boleta para reembolso como intervención psicológica</p>
           <div class="btns tabs" role="tablist" aria-label="Retiro de enero">
             <button class="btn line" type="button" role="tab" aria-selected="false" aria-controls="p-rdia" id="t-rdia">¿Cómo será el día?</button>
             <button class="btn line" type="button" role="tab" aria-selected="false" aria-controls="p-rdet" id="t-rdet">Ver detalles y valores</button>
@@ -792,10 +831,14 @@ const drawVenn=()=>{
 const roV=new ResizeObserver(drawVenn);roV.observe(venn);
 
 const views=['inicio','programas','investigacion','recursos','quienes-somos','intranet','contacto'];
-const anchors={'que-es':'inicio','beneficios':'inicio','msc':'programas'};
+const anchors={'que-es':'inicio','beneficios':'inicio','msc':'programas','retiro':'programas'};
+/* El aviso del retiro se oculta solo cuando pasa la fecha */
+const retiroPasado=Date.now()>=new Date('2027-01-16T17:30:00-03:00').getTime();
+document.body.classList.toggle('sin-retiro',retiroPasado);
 const show=()=>{
  const h=location.hash.slice(1);const v=views.includes(h)?h:(anchors[h]||'inicio');
  views.forEach(x=>document.getElementById('v-'+x).classList.toggle('on',x===v));
+ document.body.classList.toggle('con-aviso',v==='inicio'&&!retiroPasado);
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(anchors[h])requestAnimationFrame(()=>document.getElementById(h).scrollIntoView());else window.scrollTo(0,0);
  requestAnimationFrame(()=>{drawLotus();drawVenn()});
